@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="teams.xsl"?>
+<!DOCTYPE catalog [
+  <!NOTATION svg SYSTEM "image/svg+xml">
+  <!ENTITY levski_logo SYSTEM "images/levski.svg" NDATA svg>
+  <!ENTITY cska_logo SYSTEM "images/cska.svg" NDATA svg>
+  <!ENTITY slavia_logo SYSTEM "images/slavia.svg" NDATA svg>
+  <!ENTITY lokomotiv_logo SYSTEM "images/lokomotiv.svg" NDATA svg>
+  <!ENTITY septemvri_logo SYSTEM "images/septemvri.svg" NDATA svg>
+  <!ENTITY cska1948_logo SYSTEM "images/cska1948.svg" NDATA svg>
+  <!ENTITY vitosha_logo SYSTEM "images/vitosha.svg" NDATA svg>
+  <!ENTITY akademik_logo SYSTEM "images/akademik.svg" NDATA svg>
+]>
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="teams.xsd">
+  <championships>
+    <championship id="ch-bg1"><name>Първа професионална футболна лига</name><level>1</level></championship>
+    <championship id="ch-bg2"><name>Втора професионална футболна лига</name><level>2</level></championship>
+  </championships>
+  <stadiums>
+    <stadium id="st-aspar"><name>Георги Аспарухов</name><capacity>25000</capacity></stadium>
+    <stadium id="st-ba"><name>Българска армия</name><capacity>22995</capacity></stadium>
+    <stadium id="st-ovcha"><name>Овча купел</name><capacity>25000</capacity></stadium>
+    <stadium id="st-lokosf"><name>Локомотив</name><capacity>22000</capacity></stadium>
+    <stadium id="st-sept"><name>Септември</name><capacity>5000</capacity></stadium>
+    <stadium id="st-bistritsa"><name>Бистрица</name><capacity>1500</capacity></stadium>
+    <stadium id="st-akademik"><name>Академик</name><capacity>3000</capacity></stadium>
+  </stadiums>
+  <coaches>
+    <coach id="co-1"><name>Първи треньор (Левски)</name><nationality>България</nationality></coach>
+    <coach id="co-2"><name>Първи треньор (ЦСКА)</name><nationality>България</nationality></coach>
+    <coach id="co-3"><name>Първи треньор (Славия)</name><nationality>България</nationality></coach>
+    <coach id="co-4"><name>Първи треньор (Локомотив)</name><nationality>България</nationality></coach>
+    <coach id="co-5"><name>Първи треньор (Септември)</name><nationality>България</nationality></coach>
+    <coach id="co-6"><name>Първи треньор (ЦСКА 1948)</name><nationality>България</nationality></coach>
+    <coach id="co-7"><name>Първи треньор (Витоша)</name><nationality>България</nationality></coach>
+    <coach id="co-8"><name>Първи треньор (Академик)</name><nationality>България</nationality></coach>
+  </coaches>
+  <teams>
+    <team id="t-levski" logo="levski_logo" stadiumRef="st-aspar"><name>Левски</name><founded>1914</founded><colors>синьо и бяло</colors><titles>26</titles><description>Един от най-титулуваните отбори в България с богата история и многобройна публика.</description></team>
+    <team id="t-cska" logo="cska_logo" stadiumRef="st-ba"><name>ЦСКА</name><founded>1948</founded><colors>червено и бяло</colors><titles>31</titles><description>Най-титулуваният български отбор, с дългогодишна традиция в европейските клубни турнири.</description></team>
+    <team id="t-slavia" logo="slavia_logo" stadiumRef="st-ovcha"><name>Славия</name><founded>1913</founded><colors>бяло и черно</colors><titles>7</titles><description>Един от най-старите клубове в България, домакин на стадион „Овча купел“.</description></team>
+    <team id="t-lokomotiv" logo="lokomotiv_logo" stadiumRef="st-lokosf"><name>Локомотив София</name><founded>1929</founded><colors>черно и червено</colors><titles>4</titles><description>Железничарският клуб на столицата със силно детско-юношеско школо.</description></team>
+    <team id="t-septemvri" logo="septemvri_logo" stadiumRef="st-sept"><name>Септември</name><founded>1945</founded><colors>червено и бяло</colors><titles>0</titles><description>Столичен отбор с традиции във Втора лига и периодични участия в elite дивизията.</description></team>
+    <team id="t-cska1948" logo="cska1948_logo" stadiumRef="st-bistritsa"><name>ЦСКА 1948</name><founded>2015</founded><colors>червено и бяло</colors><titles>0</titles><description>Млад клуб, основан през 2015 г., с бързо изкачване във футболната пирамида.</description></team>
+    <team id="t-vitosha" logo="vitosha_logo" stadiumRef="st-bistritsa"><name>Витоша Бистрица</name><founded>1921</founded><colors>зелено и бяло</colors><titles>0</titles><description>Клуб от столичния квартал Бистрица, представящ се в професионалните лиги.</description></team>
+    <team id="t-akademik" logo="akademik_logo" stadiumRef="st-akademik"><name>Академик</name><founded>1947</founded><colors>жълто и черно</colors><titles>0</titles><description>Студентски клуб с дългогодишно участие в аматьорските и полупрофесионалните първенства.</description></team>
+  </teams>
+  <participations>
+    <participation championshipRef="ch-bg1" teamRef="t-levski" season="2025/2026" position="2" points="60"/>
+    <participation championshipRef="ch-bg1" teamRef="t-cska" season="2025/2026" position="3" points="58"/>
+    <participation championshipRef="ch-bg1" teamRef="t-slavia" season="2025/2026" position="6" points="45"/>
+    <participation championshipRef="ch-bg1" teamRef="t-lokomotiv" season="2025/2026" position="8" points="40"/>
+    <participation championshipRef="ch-bg1" teamRef="t-cska1948" season="2025/2026" position="5" points="48"/>
+    <participation championshipRef="ch-bg2" teamRef="t-septemvri" season="2025/2026" position="4" points="52"/>
+    <participation championshipRef="ch-bg2" teamRef="t-vitosha" season="2025/2026" position="7" points="44"/>
+    <participation championshipRef="ch-bg2" teamRef="t-akademik" season="2025/2026" position="9" points="36"/>
+  </participations>
+  <coachings>
+    <coaching teamRef="t-levski" coachRef="co-1" from="2024"/>
+    <coaching teamRef="t-cska" coachRef="co-2" from="2024"/>
+    <coaching teamRef="t-slavia" coachRef="co-3" from="2024"/>
+    <coaching teamRef="t-lokomotiv" coachRef="co-4" from="2024"/>
+    <coaching teamRef="t-septemvri" coachRef="co-5" from="2024"/>
+    <coaching teamRef="t-cska1948" coachRef="co-6" from="2024"/>
+    <coaching teamRef="t-vitosha" coachRef="co-7" from="2024"/>
+    <coaching teamRef="t-akademik" coachRef="co-8" from="2024"/>
+  </coachings>
+</catalog>
