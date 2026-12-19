@@ -15,10 +15,10 @@
   </xsl:template>
 
   <xsl:template match="/catalog">
-    <html lang="bg"><head><meta charset="UTF-8"/><title>Каталог на софийски футболни отбори</title>
+    <html lang="bg"><head><meta charset="UTF-8"/><title>Каталог на футболни отбори</title>
       <link rel="stylesheet" type="text/css" href="style.css"/></head>
     <body>
-      <header><h1>Каталог на софийски футболни отбори</h1></header>
+      <header><h1>Каталог на футболни отбори</h1></header>
       <nav>Сортиране по:
         <xsl:call-template name="link"><xsl:with-param name="key" select="'name'"/><xsl:with-param name="label" select="'име'"/></xsl:call-template>
         <xsl:call-template name="link"><xsl:with-param name="key" select="'founded'"/><xsl:with-param name="label" select="'година на основаване'"/></xsl:call-template>

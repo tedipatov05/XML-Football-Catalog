@@ -18,7 +18,7 @@
         </xs:sequence><xs:attribute name="id" type="xs:ID" use="required"/></xs:complexType></xs:element>
       </xs:sequence></xs:complexType></xs:element>
       <xs:element name="teams"><xs:complexType><xs:sequence>
-        <xs:element name="team" minOccurs="7" maxOccurs="8"><xs:complexType><xs:sequence>
+        <xs:element name="team" minOccurs="7" maxOccurs="12"><xs:complexType><xs:sequence>
           <xs:element name="name" type="xs:string"/>
           <xs:element name="founded"><xs:simpleType><xs:restriction base="xs:gYear"><xs:minInclusive value="1880"/></xs:restriction></xs:simpleType></xs:element>
           <xs:element name="colors" type="xs:string"/>
