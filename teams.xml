@@ -2,18 +2,19 @@
 <?xml-stylesheet type="text/xsl" href="teams.xsl"?>
 <!DOCTYPE catalog [
   <!NOTATION svg SYSTEM "image/svg+xml">
-  <!ENTITY levski_logo SYSTEM "images/levski.svg" NDATA svg>
-  <!ENTITY cska_logo SYSTEM "images/cska.svg" NDATA svg>
-  <!ENTITY slavia_logo SYSTEM "images/slavia.svg" NDATA svg>
-  <!ENTITY lokomotiv_logo SYSTEM "images/lokomotiv.svg" NDATA svg>
-  <!ENTITY septemvri_logo SYSTEM "images/septemvri.svg" NDATA svg>
-  <!ENTITY cska1948_logo SYSTEM "images/cska1948.svg" NDATA svg>
-  <!ENTITY vitosha_logo SYSTEM "images/vitosha.svg" NDATA svg>
-  <!ENTITY akademik_logo SYSTEM "images/akademik.svg" NDATA svg>
-  <!ENTITY ludogorets_logo SYSTEM "images/ludogorets.svg" NDATA svg>
-  <!ENTITY botev_logo SYSTEM "images/botev.svg" NDATA svg>
-  <!ENTITY lokoplovdiv_logo SYSTEM "images/lokoplovdiv.svg" NDATA svg>
-  <!ENTITY beroe_logo SYSTEM "images/beroe.svg" NDATA svg>
+  <!NOTATION png SYSTEM "image/png">
+  <!ENTITY levski_logo SYSTEM "images/levski.png" NDATA png>
+  <!ENTITY cska_logo SYSTEM "images/cska.png" NDATA png>
+  <!ENTITY slavia_logo SYSTEM "images/slavia.png" NDATA png>
+  <!ENTITY lokomotiv_logo SYSTEM "images/lokomotiv.png" NDATA png>
+  <!ENTITY septemvri_logo SYSTEM "images/septemvri.png" NDATA png>
+  <!ENTITY cska1948_logo SYSTEM "images/cska1948.png" NDATA png>
+  <!ENTITY vitosha_logo SYSTEM "images/vitosha.png" NDATA png>
+  <!ENTITY chernomorets_logo SYSTEM "images/chernomorets.png" NDATA png>
+  <!ENTITY ludogorets_logo SYSTEM "images/ludogorets.png" NDATA png>
+  <!ENTITY botev_logo SYSTEM "images/botev.png" NDATA png>
+  <!ENTITY lokoplovdiv_logo SYSTEM "images/lokoplovdiv.png" NDATA png>
+  <!ENTITY beroe_logo SYSTEM "images/beroe.png" NDATA png>
 ]>
 <catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="teams.xsd">
   <championships>
@@ -27,7 +28,7 @@
     <stadium id="st-lokosf"><name>Локомотив</name><capacity>22000</capacity></stadium>
     <stadium id="st-sept"><name>Септември</name><capacity>5000</capacity></stadium>
     <stadium id="st-bistritsa"><name>Бистрица</name><capacity>1500</capacity></stadium>
-    <stadium id="st-akademik"><name>Академик</name><capacity>3000</capacity></stadium>
+    <stadium id="st-lazur"><name>Лазур</name><capacity>18037</capacity></stadium>
     <stadium id="st-ludo"><name>Хювефарма Арена</name><capacity>10400</capacity></stadium>
     <stadium id="st-botev"><name>Христо Ботев</name><capacity>18800</capacity></stadium>
     <stadium id="st-lokopd"><name>Лаута Арена</name><capacity>13000</capacity></stadium>
@@ -41,7 +42,7 @@
     <coach id="co-5"><name>Първи треньор (Септември)</name><nationality>България</nationality></coach>
     <coach id="co-6"><name>Първи треньор (ЦСКА 1948)</name><nationality>България</nationality></coach>
     <coach id="co-7"><name>Първи треньор (Витоша)</name><nationality>България</nationality></coach>
-    <coach id="co-8"><name>Първи треньор (Академик)</name><nationality>България</nationality></coach>
+    <coach id="co-8"><name>Ангел Стойков</name><nationality>България</nationality></coach>
     <coach id="co-9"><name>Първи треньор (Лудогорец)</name><nationality>България</nationality></coach>
     <coach id="co-10"><name>Първи треньор (Ботев Пловдив)</name><nationality>България</nationality></coach>
     <coach id="co-11"><name>Първи треньор (Локомотив Пловдив)</name><nationality>България</nationality></coach>
@@ -55,7 +56,7 @@
     <team id="t-septemvri" logo="septemvri_logo" stadiumRef="st-sept"><name>Септември</name><founded>1945</founded><colors>червено и бяло</colors><titles>0</titles><description>Столичен отбор с традиции във Втора лига и периодични участия в elite дивизията.</description></team>
     <team id="t-cska1948" logo="cska1948_logo" stadiumRef="st-bistritsa"><name>ЦСКА 1948</name><founded>2015</founded><colors>червено и бяло</colors><titles>0</titles><description>Млад клуб, основан през 2015 г., с бързо изкачване във футболната пирамида.</description></team>
     <team id="t-vitosha" logo="vitosha_logo" stadiumRef="st-bistritsa"><name>Витоша Бистрица</name><founded>1921</founded><colors>зелено и бяло</colors><titles>0</titles><description>Клуб от столичния квартал Бистрица, представящ се в професионалните лиги.</description></team>
-    <team id="t-akademik" logo="akademik_logo" stadiumRef="st-akademik"><name>Академик</name><founded>1947</founded><colors>жълто и черно</colors><titles>0</titles><description>Студентски клуб с дългогодишно участие в аматьорските и полупрофесионалните първенства.</description></team>
+    <team id="t-chernomorets" logo="chernomorets_logo" stadiumRef="st-lazur"><name>Черноморец Бургас</name><founded>1919</founded><colors>синьо и бяло</colors><titles>0</titles><description>Бургаският клуб, познат като „акулите“, е възроден през 2015 г. като наследник на оригиналния Черноморец от 1919 г. След изкачване от Трета лига през 2025 г. отборът се завърна във Втора лига и играе домакинските си мачове на стадион „Лазур“.</description></team>
     <team id="t-ludogorets" logo="ludogorets_logo" stadiumRef="st-ludo"><name>Лудогорец</name><founded>2001</founded><colors>зелено и бяло</colors><titles>14</titles><description>Клубът от Разград доминира в българския футбол през последното десетилетие и редовно участва в европейските турнири.</description></team>
     <team id="t-botev" logo="botev_logo" stadiumRef="st-botev"><name>Ботев Пловдив</name><founded>1912</founded><colors>жълто и черно</colors><titles>2</titles><description>Един от най-старите клубове в страната от Пловдив, известен с традициите си и верните си привърженици.</description></team>
     <team id="t-lokoplovdiv" logo="lokoplovdiv_logo" stadiumRef="st-lokopd"><name>Локомотив Пловдив</name><founded>1926</founded><colors>черно и бяло</colors><titles>2</titles><description>Пловдивският клуб с дългогодишна история и две шампионски титли.</description></team>
@@ -69,7 +70,7 @@
     <participation championshipRef="ch-bg1" teamRef="t-cska1948" season="2025/2026" position="5" points="48"/>
     <participation championshipRef="ch-bg2" teamRef="t-septemvri" season="2025/2026" position="4" points="52"/>
     <participation championshipRef="ch-bg2" teamRef="t-vitosha" season="2025/2026" position="7" points="44"/>
-    <participation championshipRef="ch-bg2" teamRef="t-akademik" season="2025/2026" position="9" points="36"/>
+    <participation championshipRef="ch-bg2" teamRef="t-chernomorets" season="2025/2026" position="6" points="43"/>
     <participation championshipRef="ch-bg1" teamRef="t-ludogorets" season="2025/2026" position="11" points="70"/>
     <participation championshipRef="ch-bg1" teamRef="t-botev" season="2025/2026" position="14" points="52"/>
     <participation championshipRef="ch-bg1" teamRef="t-lokoplovdiv" season="2025/2026" position="17" points="44"/>
@@ -83,7 +84,7 @@
     <coaching teamRef="t-septemvri" coachRef="co-5" from="2024"/>
     <coaching teamRef="t-cska1948" coachRef="co-6" from="2024"/>
     <coaching teamRef="t-vitosha" coachRef="co-7" from="2024"/>
-    <coaching teamRef="t-akademik" coachRef="co-8" from="2024"/>
+    <coaching teamRef="t-chernomorets" coachRef="co-8" from="2026"/>
     <coaching teamRef="t-ludogorets" coachRef="co-9" from="2024"/>
     <coaching teamRef="t-botev" coachRef="co-10" from="2024"/>
     <coaching teamRef="t-lokoplovdiv" coachRef="co-11" from="2024"/>
