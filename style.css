@@ -1,13 +1,141 @@
-body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f5f8;color:#1c2430}
-header{background:#12305a;color:#fff;padding:18px 32px}
-header h1{margin:0;font-size:24px}
-nav{padding:12px 32px;background:#fff;border-bottom:1px solid #d8dee8}
-nav a{margin-right:14px;text-decoration:none;color:#12305a;padding:4px 10px;border-radius:14px;border:1px solid #c5cfdf}
-nav a.active{background:#12305a;color:#fff}
-main{padding:24px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.12);display:flex;gap:14px}
-.card img{width:80px;height:93px;flex:none;object-fit:contain}
-.card h2{margin:0 0 6px;font-size:18px}
-.card dl{margin:6px 0 0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
-.card dt{color:#667085}.card dd{margin:0}
-.card p{font-size:13px;margin:6px 0 0;color:#344054}
+/* ===== Каталог на футболни отбори – стилове (използват се от XSLT изхода и от index.html) ===== */
+:root {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --surface-1: #ffffff;
+  --border: #d8dee8;
+  --text-primary: #191919;
+  --text-secondary: #5c6470;
+  --accent: #12305a;
+  --accent-ink: #ffffff;
+  --link: #1a5fb4;
+  --series-1: #257de0;
+  --grid: #e6e9ee;
+  --champion: #8a6100;  --champion-bg: #fff4d6;
+  --relegated: #a12626; --relegated-bg: #fde8e8;
+  --playoff: #7a4a00;   --playoff-bg: #fdeedd;
+  --flash: #dbe9fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111317;
+    --surface-1: #191919;
+    --border: #30343b;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --accent: #1d3d6b;
+    --link: #7fb2f0;
+    --series-1: #338ced;
+    --grid: #2a2d33;
+    --champion: #f2c66d;  --champion-bg: #3a2e10;
+    --relegated: #f28b8b; --relegated-bg: #3d1c1c;
+    --playoff: #f0b878;   --playoff-bg: #3a2814;
+    --flash: #20344f;
+  }
+}
+
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; margin: 0; background: var(--bg); color: var(--text-primary); line-height: 1.45; }
+a { color: var(--link); }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ----- Заглавие и долен колонтитул ----- */
+.site-header { background: var(--accent); color: var(--accent-ink); padding: 18px 32px; }
+.site-header h1 { margin: 0 0 4px; font-size: 24px; }
+.site-header p { margin: 0; font-size: 14px; opacity: .9; }
+.site-header a { color: inherit; }
+.site-footer { padding: 16px 32px 28px; font-size: 13px; color: var(--text-secondary); }
+
+/* ----- Контроли (филтри в един ред над съдържанието) ----- */
+.controls { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end;
+  padding: 12px 32px; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.controls label, .panel-head label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 3px; }
+.controls input, .controls select, .controls button, .panel-head select {
+  font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.controls input[type=search] { min-width: 240px; }
+.controls button { cursor: pointer; }
+
+main { padding: 20px 32px; display: flex; flex-direction: column; gap: 24px; }
+.summary { margin: 0 0 12px; color: var(--text-secondary); }
+.loading, .empty { color: var(--text-secondary); }
+.error { background: var(--relegated-bg); color: var(--relegated); padding: 16px; border-radius: 8px; }
+
+/* ----- Карти на отборите ----- */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; gap: 14px; scroll-margin-top: 90px; transition: background-color .6s; }
+.card:target, .card.flash { background: var(--flash); }
+.card .logo { width: 72px; height: 84px; flex: none; object-fit: contain; }
+.card-body { min-width: 0; }
+.card h3 { margin: 0 0 4px; font-size: 18px; }
+.card .nick { font-weight: normal; font-size: 14px; color: var(--text-secondary); }
+.card dl { margin: 8px 0 0; font-size: 13px; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+.card dt { color: var(--text-secondary); }
+.card dd { margin: 0; }
+.card .desc { font-size: 13px; margin: 8px 0 0; color: var(--text-secondary); }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--border); vertical-align: -1px; margin-right: 3px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; }
+.badge.champion { color: var(--champion); background: var(--champion-bg); }
+.badge.champion::before { content: "★ "; }
+.badge.relegated { color: var(--relegated); background: var(--relegated-bg); }
+.badge.relegated::before { content: "↓ "; }
+.badge.playoff { color: var(--playoff); background: var(--playoff-bg); }
+.badge.playoff::before { content: "⇅ "; }
+.badge.promoted { color: var(--champion); background: var(--champion-bg); }
+.badge.promoted::before { content: "↑ "; }
+
+/* ----- Панели: класиране, стадиони, треньори, графика, карта ----- */
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 24px; }
+main > .two-col .panel, .two-col > .panel { margin-top: 0; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 8px; }
+.panel-head h2 { margin: 0; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; margin-top: 24px; align-items: start; }
+main > .two-col { margin-top: 0; }
+.season { margin-bottom: 16px; scroll-margin-top: 90px; }
+.season h3 { font-size: 15px; margin: 0 0 6px; }
+.standings { border-collapse: collapse; width: 100%; font-size: 14px; }
+.standings th, .standings td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.standings th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+.standings .num { text-align: right; }
+.relations { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.relations li { padding: 7px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
+.relations li:target { background: var(--flash); }
+
+/* ----- Графика (D3) ----- */
+#chart svg { display: block; font-size: 12px; }
+#chart .grid line { stroke: var(--grid); stroke-width: 1; }
+#chart .axis text { fill: var(--text-secondary); }
+#chart .row-label { fill: var(--text-primary); }
+#chart a:hover .row-label { text-decoration: underline; }
+#chart .bar { fill: var(--series-1); }
+#chart .value-label { fill: var(--text-primary); font-variant-numeric: tabular-nums; }
+#chart .hit { fill: transparent; cursor: pointer; }
+#chart .bar-row:hover .bar { opacity: .8; }
+.table-view { margin-top: 8px; font-size: 14px; }
+.table-view summary { cursor: pointer; color: var(--link); }
+.table-view table { border-collapse: collapse; margin-top: 8px; min-width: 260px; }
+.table-view th, .table-view td { padding: 4px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.table-view .num { text-align: right; }
+.tooltip { position: fixed; z-index: 2000; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+
+/* ----- Карта (Leaflet) ----- */
+#map { height: 420px; border-radius: 8px; }
+.leaflet-container .city-marker { fill: var(--series-1); stroke: var(--surface-1); }
+.leaflet-popup-content ul { margin: 6px 0; padding-left: 18px; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; font: inherit; text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .controls, main, .site-header, .site-footer { padding-left: 14px; padding-right: 14px; }
+  .two-col { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .controls, #map-panel, .table-view { display: none; }
+  .card, .panel { break-inside: avoid; }
+}

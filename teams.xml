@@ -1,93 +1,191 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="teams.xsl"?>
+<!--
+  Каталог на футболни отбори (тема 41).
+  DTD вътрешното подмножество се използва САМО за деклариране на entities:
+    * NOTATION + неанализирани (NDATA) entities за графичното съдържание (логата);
+    * вътрешни (текстови) entities за повтарящо се текстово съдържание.
+  Структурата и връзките се валидират с XML Schema (teams.xsd) чрез
+  xs:key / xs:keyref, вкл. съставни ключове.
+-->
 <!DOCTYPE catalog [
-  <!NOTATION svg SYSTEM "image/svg+xml">
   <!NOTATION png SYSTEM "image/png">
-  <!ENTITY levski_logo SYSTEM "images/levski.png" NDATA png>
-  <!ENTITY cska_logo SYSTEM "images/cska.png" NDATA png>
-  <!ENTITY slavia_logo SYSTEM "images/slavia.png" NDATA png>
-  <!ENTITY lokomotiv_logo SYSTEM "images/lokomotiv.png" NDATA png>
-  <!ENTITY septemvri_logo SYSTEM "images/septemvri.png" NDATA png>
-  <!ENTITY cska1948_logo SYSTEM "images/cska1948.png" NDATA png>
-  <!ENTITY vitosha_logo SYSTEM "images/vitosha.png" NDATA png>
-  <!ENTITY chernomorets_logo SYSTEM "images/chernomorets.png" NDATA png>
-  <!ENTITY ludogorets_logo SYSTEM "images/ludogorets.png" NDATA png>
-  <!ENTITY botev_logo SYSTEM "images/botev.png" NDATA png>
-  <!ENTITY lokoplovdiv_logo SYSTEM "images/lokoplovdiv.png" NDATA png>
-  <!ENTITY beroe_logo SYSTEM "images/beroe.png" NDATA png>
+
+  <!ENTITY levski       SYSTEM "images/levski.png"       NDATA png>
+  <!ENTITY cska         SYSTEM "images/cska.png"         NDATA png>
+  <!ENTITY cska1948     SYSTEM "images/cska1948.png"     NDATA png>
+  <!ENTITY slavia       SYSTEM "images/slavia.png"       NDATA png>
+  <!ENTITY lokomotiv    SYSTEM "images/lokomotiv.png"    NDATA png>
+  <!ENTITY septemvri    SYSTEM "images/septemvri.png"    NDATA png>
+  <!ENTITY ludogorets   SYSTEM "images/ludogorets.png"   NDATA png>
+  <!ENTITY botev        SYSTEM "images/botev.png"        NDATA png>
+  <!ENTITY lokoplovdiv  SYSTEM "images/lokoplovdiv.png"  NDATA png>
+  <!ENTITY beroe        SYSTEM "images/beroe.png"        NDATA png>
+  <!ENTITY chernomorets SYSTEM "images/chernomorets.png" NDATA png>
+
+  <!ENTITY season "2025/2026">
+  <!ENTITY next   "2026/2027">
+  <!ENTITY bg     "България">
+  <!ENTITY lg1    "Първа професионална футболна лига">
+  <!ENTITY lg2    "Втора професионална футболна лига">
 ]>
-<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="teams.xsd">
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="teams.xsd"
+         season="&season;">
+
+  <info>
+    <title>Каталог на футболни отбори от България</title>
+    <source href="https://bg.wikipedia.org/wiki/Първа_професионална_футболна_лига">Уикипедия – Първа професионална футболна лига</source>
+    <source href="http://football.start.bg/">football.start.bg</source>
+    <updated>2026-12-23</updated>
+  </info>
+
+  <!-- Населени места / региони: използват се за картата и навигацията -->
+  <cities>
+    <city code="SOF"><name>София</name><region>София-град</region><lat>42.6977</lat><lng>23.3219</lng></city>
+    <city code="BIS"><name>Бистрица</name><region>София-град</region><lat>42.5869</lat><lng>23.3703</lng></city>
+    <city code="PDV"><name>Пловдив</name><region>Пловдив</region><lat>42.1354</lat><lng>24.7453</lng></city>
+    <city code="RAZ"><name>Разград</name><region>Разград</region><lat>43.5258</lat><lng>26.5240</lng></city>
+    <city code="SZR"><name>Стара Загора</name><region>Стара Загора</region><lat>42.4258</lat><lng>25.6345</lng></city>
+    <city code="BGS"><name>Бургас</name><region>Бургас</region><lat>42.5048</lat><lng>27.4626</lng></city>
+  </cities>
+
   <championships>
-    <championship id="ch-bg1"><name>Първа професионална футболна лига</name><level>1</level></championship>
-    <championship id="ch-bg2"><name>Втора професионална футболна лига</name><level>2</level></championship>
+    <championship code="BG1"><name>&lg1;</name><level>1</level><country>&bg;</country></championship>
+    <championship code="BG2"><name>&lg2;</name><level>2</level><country>&bg;</country></championship>
   </championships>
+
+  <!-- Сезон на първенство: съставен ключ (championship, year) -->
+  <seasons>
+    <season championship="BG1" year="&season;" teams="16" champion="LEV"/>
+    <season championship="BG2" year="&season;" teams="18"/>
+  </seasons>
+
   <stadiums>
-    <stadium id="st-aspar"><name>Георги Аспарухов</name><capacity>25000</capacity></stadium>
-    <stadium id="st-ba"><name>Българска армия</name><capacity>22995</capacity></stadium>
-    <stadium id="st-ovcha"><name>Овча купел</name><capacity>25000</capacity></stadium>
-    <stadium id="st-lokosf"><name>Локомотив</name><capacity>22000</capacity></stadium>
-    <stadium id="st-sept"><name>Септември</name><capacity>5000</capacity></stadium>
-    <stadium id="st-bistritsa"><name>Бистрица</name><capacity>1500</capacity></stadium>
-    <stadium id="st-lazur"><name>Лазур</name><capacity>18037</capacity></stadium>
-    <stadium id="st-ludo"><name>Хювефарма Арена</name><capacity>10400</capacity></stadium>
-    <stadium id="st-botev"><name>Христо Ботев</name><capacity>18800</capacity></stadium>
-    <stadium id="st-lokopd"><name>Лаута Арена</name><capacity>13000</capacity></stadium>
-    <stadium id="st-beroe"><name>Берое</name><capacity>12000</capacity></stadium>
+    <stadium code="GAS" city="SOF"><name>Георги Аспарухов</name><capacity>17688</capacity></stadium>
+    <stadium code="NSV" city="SOF"><name>Национален стадион „Васил Левски“</name><capacity>43230</capacity></stadium>
+    <stadium code="SHA" city="SOF"><name>Александър Шаламанов</name><capacity>25000</capacity></stadium>
+    <stadium code="LSF" city="SOF"><name>Локомотив (София)</name><capacity>11200</capacity></stadium>
+    <stadium code="BIS" city="BIS"><name>Бистрица</name><capacity>4000</capacity></stadium>
+    <stadium code="HUV" city="RAZ"><name>Хювефарма Арена</name><capacity>10423</capacity></stadium>
+    <stadium code="HBO" city="PDV"><name>Христо Ботев</name><capacity>18777</capacity></stadium>
+    <stadium code="LPD" city="PDV"><name>Локомотив (Пловдив)</name><capacity>10000</capacity></stadium>
+    <stadium code="BER" city="SZR"><name>Берое</name><capacity>12128</capacity></stadium>
+    <stadium code="LAZ" city="BGS"><name>Лазур</name><capacity>18037</capacity></stadium>
   </stadiums>
+
   <coaches>
-    <coach id="co-1"><name>Първи треньор (Левски)</name><nationality>България</nationality></coach>
-    <coach id="co-2"><name>Първи треньор (ЦСКА)</name><nationality>България</nationality></coach>
-    <coach id="co-3"><name>Първи треньор (Славия)</name><nationality>България</nationality></coach>
-    <coach id="co-4"><name>Първи треньор (Локомотив)</name><nationality>България</nationality></coach>
-    <coach id="co-5"><name>Първи треньор (Септември)</name><nationality>България</nationality></coach>
-    <coach id="co-6"><name>Първи треньор (ЦСКА 1948)</name><nationality>България</nationality></coach>
-    <coach id="co-7"><name>Първи треньор (Витоша)</name><nationality>България</nationality></coach>
-    <coach id="co-8"><name>Ангел Стойков</name><nationality>България</nationality></coach>
-    <coach id="co-9"><name>Първи треньор (Лудогорец)</name><nationality>България</nationality></coach>
-    <coach id="co-10"><name>Първи треньор (Ботев Пловдив)</name><nationality>България</nationality></coach>
-    <coach id="co-11"><name>Първи треньор (Локомотив Пловдив)</name><nationality>България</nationality></coach>
-    <coach id="co-12"><name>Първи треньор (Берое)</name><nationality>България</nationality></coach>
+    <coach code="VEL"><name>Хулио Веласкес</name><nationality>Испания</nationality></coach>
+    <coach code="YAN"><name>Христо Янев</name><nationality>&bg;</nationality></coach>
+    <coach code="ALE"><name>Александър Александров</name><nationality>&bg;</nationality></coach>
+    <coach code="MLA"><name>Огнян Младенов</name><nationality>&bg;</nationality></coach>
+    <coach code="HOG"><name>Пер-Матиас Хьогмо</name><nationality>Норвегия</nationality></coach>
+    <coach code="KOS"><name>Душан Косич</name><nationality>Словения</nationality></coach>
+    <coach code="GEN"><name>Станислав Генчев</name><nationality>&bg;</nationality></coach>
+    <coach code="GEO"><name>Александър Георгиев</name><nationality>&bg;</nationality></coach>
+    <coach code="DOS"><name>Ратко Достанич</name><nationality>Сърбия</nationality></coach>
+    <coach code="ARA"><name>Христо Арангелов</name><nationality>&bg;</nationality></coach>
+    <coach code="URI"><name>Хосу Урибе</name><nationality>Испания</nationality></coach>
+    <coach code="STO"><name>Ангел Стойков</name><nationality>&bg;</nationality></coach>
   </coaches>
+
   <teams>
-    <team id="t-levski" logo="levski_logo" stadiumRef="st-aspar"><name>Левски</name><founded>1914</founded><colors>синьо и бяло</colors><titles>26</titles><description>Един от най-титулуваните отбори в България с богата история и многобройна публика.</description></team>
-    <team id="t-cska" logo="cska_logo" stadiumRef="st-ba"><name>ЦСКА</name><founded>1948</founded><colors>червено и бяло</colors><titles>31</titles><description>Най-титулуваният български отбор, с дългогодишна традиция в европейските клубни турнири.</description></team>
-    <team id="t-slavia" logo="slavia_logo" stadiumRef="st-ovcha"><name>Славия</name><founded>1913</founded><colors>бяло и черно</colors><titles>7</titles><description>Един от най-старите клубове в България, домакин на стадион „Овча купел“.</description></team>
-    <team id="t-lokomotiv" logo="lokomotiv_logo" stadiumRef="st-lokosf"><name>Локомотив София</name><founded>1929</founded><colors>черно и червено</colors><titles>4</titles><description>Железничарският клуб на столицата със силно детско-юношеско школо.</description></team>
-    <team id="t-septemvri" logo="septemvri_logo" stadiumRef="st-sept"><name>Септември</name><founded>1945</founded><colors>червено и бяло</colors><titles>0</titles><description>Столичен отбор с традиции във Втора лига и периодични участия в elite дивизията.</description></team>
-    <team id="t-cska1948" logo="cska1948_logo" stadiumRef="st-bistritsa"><name>ЦСКА 1948</name><founded>2015</founded><colors>червено и бяло</colors><titles>0</titles><description>Млад клуб, основан през 2015 г., с бързо изкачване във футболната пирамида.</description></team>
-    <team id="t-vitosha" logo="vitosha_logo" stadiumRef="st-bistritsa"><name>Витоша Бистрица</name><founded>1921</founded><colors>зелено и бяло</colors><titles>0</titles><description>Клуб от столичния квартал Бистрица, представящ се в професионалните лиги.</description></team>
-    <team id="t-chernomorets" logo="chernomorets_logo" stadiumRef="st-lazur"><name>Черноморец Бургас</name><founded>1919</founded><colors>синьо и бяло</colors><titles>0</titles><description>Бургаският клуб, познат като „акулите“, е възроден през 2015 г. като наследник на оригиналния Черноморец от 1919 г. След изкачване от Трета лига през 2025 г. отборът се завърна във Втора лига и играе домакинските си мачове на стадион „Лазур“.</description></team>
-    <team id="t-ludogorets" logo="ludogorets_logo" stadiumRef="st-ludo"><name>Лудогорец</name><founded>2001</founded><colors>зелено и бяло</colors><titles>14</titles><description>Клубът от Разград доминира в българския футбол през последното десетилетие и редовно участва в европейските турнири.</description></team>
-    <team id="t-botev" logo="botev_logo" stadiumRef="st-botev"><name>Ботев Пловдив</name><founded>1912</founded><colors>жълто и черно</colors><titles>2</titles><description>Един от най-старите клубове в страната от Пловдив, известен с традициите си и верните си привърженици.</description></team>
-    <team id="t-lokoplovdiv" logo="lokoplovdiv_logo" stadiumRef="st-lokopd"><name>Локомотив Пловдив</name><founded>1926</founded><colors>черно и бяло</colors><titles>2</titles><description>Пловдивският клуб с дългогодишна история и две шампионски титли.</description></team>
-    <team id="t-beroe" logo="beroe_logo" stadiumRef="st-beroe"><name>Берое</name><founded>1916</founded><colors>зелено и бяло</colors><titles>1</titles><description>Клубът от Стара Загора е шампион на България от 1986 г. и носител на купата на страната.</description></team>
+    <team code="LEV" logo="levski" city="SOF" stadium="GAS">
+      <name>Левски</name><nickname>сините</nickname><founded>1914</founded>
+      <colors><color hex="#0047AB">синьо</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>27</titles>
+      <description>Един от най-популярните клубове в България, основан през 1914 г. Шампион за сезон &season; – 27-а титла в историята на клуба.</description>
+    </team>
+    <team code="CSK" logo="cska" city="SOF" stadium="NSV">
+      <name>ЦСКА</name><nickname>армейците</nickname><founded>1948</founded>
+      <colors><color hex="#C8102E">червено</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>31</titles>
+      <description>Най-титулуваният български отбор с 31 шампионски титли. Докато стадион „Българска армия“ се реконструира, играе домакинствата си на Националния стадион.</description>
+    </team>
+    <team code="C48" logo="cska1948" city="BIS" stadium="BIS">
+      <name>ЦСКА 1948</name><founded>2016</founded>
+      <colors><color hex="#C8102E">червено</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>0</titles>
+      <description>Млад клуб, основан през 2016 г., който за кратко време се изкачва до елита. През сезон &season; завършва на второ място.</description>
+    </team>
+    <team code="LUD" logo="ludogorets" city="RAZ" stadium="HUV">
+      <name>Лудогорец</name><nickname>орлите</nickname><founded>2001</founded>
+      <colors><color hex="#00843D">зелено</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>14</titles>
+      <description>Клубът от Разград печели 14 поредни титли (2012–2025) и е редовен участник в груповите фази на европейските клубни турнири.</description>
+    </team>
+    <team code="SLA" logo="slavia" city="SOF" stadium="SHA">
+      <name>Славия</name><nickname>белите</nickname><founded>1913</founded>
+      <colors><color hex="#FFFFFF">бяло</color><color hex="#000000">черно</color></colors>
+      <titles>7</titles>
+      <description>Най-старият съществуващ столичен клуб, основан през 1913 г., със седем шампионски титли. Домакин на стадион „Александър Шаламанов“ в Овча купел.</description>
+    </team>
+    <team code="LSF" logo="lokomotiv" city="SOF" stadium="LSF">
+      <name>Локомотив София</name><nickname>железничарите</nickname><founded>1929</founded>
+      <colors><color hex="#000000">черно</color><color hex="#C8102E">червено</color></colors>
+      <titles>4</titles>
+      <description>Железничарският клуб на столицата с четири шампионски титли и силна детско-юношеска школа.</description>
+    </team>
+    <team code="SEP" logo="septemvri" city="SOF" stadium="LSF">
+      <name>Септември София</name><founded>1944</founded>
+      <colors><color hex="#C8102E">червено</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>0</titles>
+      <description>Столичен клуб с една от най-големите школи в страната. През сезон &season; запазва мястото си в елита след победа в бараж.</description>
+    </team>
+    <team code="BOT" logo="botev" city="PDV" stadium="HBO">
+      <name>Ботев Пловдив</name><nickname>канарчетата</nickname><founded>1912</founded>
+      <colors><color hex="#FFD700">жълто</color><color hex="#000000">черно</color></colors>
+      <titles>2</titles>
+      <description>Най-старият футболен клуб в България, основан през 1912 г., с две шампионски титли и стадион „Христо Ботев“.</description>
+    </team>
+    <team code="LPD" logo="lokoplovdiv" city="PDV" stadium="LPD">
+      <name>Локомотив Пловдив</name><nickname>смърфовете</nickname><founded>1926</founded>
+      <colors><color hex="#000000">черно</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>1</titles>
+      <description>Пловдивският клуб е шампион на България през 2004 г. и носител на Купата на България.</description>
+    </team>
+    <team code="BER" logo="beroe" city="SZR" stadium="BER">
+      <name>Берое</name><nickname>заралии</nickname><founded>1916</founded>
+      <colors><color hex="#00843D">зелено</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>1</titles>
+      <description>Клубът от Стара Загора е шампион на България от 1986 г. През сезон &season; изпада от &lg1;.</description>
+    </team>
+    <team code="CHB" logo="chernomorets" city="BGS" stadium="LAZ">
+      <name>Черноморец Бургас</name><nickname>акулите</nickname><founded>1919</founded>
+      <colors><color hex="#0047AB">синьо</color><color hex="#FFFFFF">бяло</color></colors>
+      <titles>0</titles>
+      <description>Наследник на бургаския Черноморец от 1919 г. Играе в &lg2; на стадион „Лазур“.</description>
+    </team>
   </teams>
-  <participations>
-    <participation championshipRef="ch-bg1" teamRef="t-levski" season="2025/2026" position="2" points="60"/>
-    <participation championshipRef="ch-bg1" teamRef="t-cska" season="2025/2026" position="3" points="58"/>
-    <participation championshipRef="ch-bg1" teamRef="t-slavia" season="2025/2026" position="6" points="45"/>
-    <participation championshipRef="ch-bg1" teamRef="t-lokomotiv" season="2025/2026" position="8" points="40"/>
-    <participation championshipRef="ch-bg1" teamRef="t-cska1948" season="2025/2026" position="5" points="48"/>
-    <participation championshipRef="ch-bg2" teamRef="t-septemvri" season="2025/2026" position="4" points="52"/>
-    <participation championshipRef="ch-bg2" teamRef="t-vitosha" season="2025/2026" position="7" points="44"/>
-    <participation championshipRef="ch-bg2" teamRef="t-chernomorets" season="2025/2026" position="6" points="43"/>
-    <participation championshipRef="ch-bg1" teamRef="t-ludogorets" season="2025/2026" position="11" points="70"/>
-    <participation championshipRef="ch-bg1" teamRef="t-botev" season="2025/2026" position="14" points="52"/>
-    <participation championshipRef="ch-bg1" teamRef="t-lokoplovdiv" season="2025/2026" position="17" points="44"/>
-    <participation championshipRef="ch-bg1" teamRef="t-beroe" season="2025/2026" position="19" points="38"/>
-  </participations>
+
+  <!-- Класиране: съставен ключ (team, season); съставна референция (championship, season) към сезон -->
+  <standings>
+    <standing team="LEV" championship="BG1" season="&season;" position="1"  played="36" points="81" status="champion"/>
+    <standing team="C48" championship="BG1" season="&season;" position="2"  played="36" points="67"/>
+    <standing team="LUD" championship="BG1" season="&season;" position="3"  played="36" points="67"/>
+    <standing team="CSK" championship="BG1" season="&season;" position="4"  played="36" points="63"/>
+    <standing team="LPD" championship="BG1" season="&season;" position="5"  played="36" points="55"/>
+    <standing team="BOT" championship="BG1" season="&season;" position="8"  played="36" points="46"/>
+    <standing team="LSF" championship="BG1" season="&season;" position="10" played="37" points="47"/>
+    <standing team="SLA" championship="BG1" season="&season;" position="11" played="37" points="46"/>
+    <standing team="SEP" championship="BG1" season="&season;" position="13" played="37" points="36" status="playoff"/>
+    <standing team="BER" championship="BG1" season="&season;" position="14" played="37" points="34" status="relegated"/>
+    <standing team="CHB" championship="BG2" season="&season;" position="6"  played="32" points="46"/>
+  </standings>
+
+  <!-- Треньорски назначения: съставен ключ (team, season) -->
   <coachings>
-    <coaching teamRef="t-levski" coachRef="co-1" from="2024"/>
-    <coaching teamRef="t-cska" coachRef="co-2" from="2024"/>
-    <coaching teamRef="t-slavia" coachRef="co-3" from="2024"/>
-    <coaching teamRef="t-lokomotiv" coachRef="co-4" from="2024"/>
-    <coaching teamRef="t-septemvri" coachRef="co-5" from="2024"/>
-    <coaching teamRef="t-cska1948" coachRef="co-6" from="2024"/>
-    <coaching teamRef="t-vitosha" coachRef="co-7" from="2024"/>
-    <coaching teamRef="t-chernomorets" coachRef="co-8" from="2026"/>
-    <coaching teamRef="t-ludogorets" coachRef="co-9" from="2024"/>
-    <coaching teamRef="t-botev" coachRef="co-10" from="2024"/>
-    <coaching teamRef="t-lokoplovdiv" coachRef="co-11" from="2024"/>
-    <coaching teamRef="t-beroe" coachRef="co-12" from="2024"/>
+    <coaching team="LEV" coach="VEL" season="&season;"/>
+    <coaching team="CSK" coach="YAN" season="&season;"/>
+    <coaching team="C48" coach="ALE" season="&season;"/>
+    <coaching team="C48" coach="MLA" season="&next;"/>
+    <coaching team="LUD" coach="HOG" season="&season;"/>
+    <coaching team="LPD" coach="KOS" season="&season;"/>
+    <coaching team="BOT" coach="GEN" season="&season;"/>
+    <coaching team="LSF" coach="GEO" season="&season;" role="caretaker"/>
+    <coaching team="SLA" coach="DOS" season="&season;"/>
+    <coaching team="SEP" coach="ARA" season="&season;"/>
+    <coaching team="BER" coach="URI" season="&season;"/>
+    <coaching team="CHB" coach="STO" season="&season;"/>
   </coachings>
 </catalog>

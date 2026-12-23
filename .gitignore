@@ -1,0 +1,13 @@
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Архив за предаване в Moodle (XML2026_project_*.zip / .rar)
+*.zip
+*.rar
+
+# Временни файлове
+*.log

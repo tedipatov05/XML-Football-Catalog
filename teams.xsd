@@ -1,54 +1,277 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  XML Schema за каталога на футболни отбори (тема 41).
+  Връзките между ресурсите се описват чрез ключове и референции:
+    xs:key    – уникален и задължителен идентификатор (прост или съставен);
+    xs:keyref – референция, която трябва да сочи към съществуващ ключ;
+    xs:unique – уникалност без задължителност.
+-->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ===================== Прости типове ===================== -->
+  <xs:simpleType name="codeType">
+    <xs:annotation><xs:documentation>Кратък код – идентификатор на ресурс (напр. LEV, SOF, BG1).</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:token"><xs:pattern value="[A-Z][A-Z0-9]{1,3}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="seasonType">
+    <xs:annotation><xs:documentation>Сезон във формат ГГГГ/ГГГГ, напр. 2025/2026.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:token"><xs:pattern value="\d{4}/\d{4}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="hexColorType">
+    <xs:restriction base="xs:token"><xs:pattern value="#[0-9A-Fa-f]{6}"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="yearType">
+    <xs:restriction base="xs:gYear"><xs:minInclusive value="1880"/><xs:maxInclusive value="2100"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="latitudeType">
+    <xs:restriction base="xs:decimal"><xs:minInclusive value="-90"/><xs:maxInclusive value="90"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="longitudeType">
+    <xs:restriction base="xs:decimal"><xs:minInclusive value="-180"/><xs:maxInclusive value="180"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="nameType">
+    <xs:restriction base="xs:string"><xs:minLength value="1"/><xs:maxLength value="120"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="standingStatusType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="champion"/>   <!-- шампион -->
+      <xs:enumeration value="playoff"/>    <!-- оцелял след бараж -->
+      <xs:enumeration value="relegated"/>  <!-- изпаднал -->
+      <xs:enumeration value="promoted"/>   <!-- влязъл в по-горна лига -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="coachRoleType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="head"/>       <!-- старши треньор -->
+      <xs:enumeration value="caretaker"/>  <!-- временно изпълняващ -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===================== Сложни типове ===================== -->
+  <xs:complexType name="infoType">
+    <xs:sequence>
+      <xs:element name="title" type="nameType"/>
+      <xs:element name="source" maxOccurs="unbounded">
+        <xs:complexType><xs:simpleContent><xs:extension base="xs:string">
+          <xs:attribute name="href" type="xs:anyURI" use="required"/>
+        </xs:extension></xs:simpleContent></xs:complexType>
+      </xs:element>
+      <xs:element name="updated" type="xs:date"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="cityType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType"/>
+      <xs:element name="region" type="nameType"/>
+      <xs:element name="lat" type="latitudeType"/>
+      <xs:element name="lng" type="longitudeType"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="codeType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="championshipType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType"/>
+      <xs:element name="level" type="xs:positiveInteger"/>
+      <xs:element name="country" type="nameType"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="codeType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="seasonEntryType">
+    <xs:attribute name="championship" type="codeType" use="required"/>
+    <xs:attribute name="year" type="seasonType" use="required"/>
+    <xs:attribute name="teams" type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="champion" type="codeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="stadiumType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType"/>
+      <xs:element name="capacity" type="xs:positiveInteger"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="codeType" use="required"/>
+    <xs:attribute name="city" type="codeType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="coachType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType"/>
+      <xs:element name="nationality" type="nameType"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="codeType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="colorsType">
+    <xs:sequence>
+      <xs:element name="color" minOccurs="1" maxOccurs="3">
+        <xs:complexType><xs:simpleContent><xs:extension base="nameType">
+          <xs:attribute name="hex" type="hexColorType" use="required"/>
+        </xs:extension></xs:simpleContent></xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="teamType">
+    <xs:sequence>
+      <xs:element name="name" type="nameType"/>
+      <xs:element name="nickname" type="nameType" minOccurs="0"/>
+      <xs:element name="founded" type="yearType"/>
+      <xs:element name="colors" type="colorsType"/>
+      <xs:element name="titles" type="xs:nonNegativeInteger"/>
+      <xs:element name="description" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="codeType" use="required"/>
+    <!-- Графичното съдържание: името на неанализиран entity, деклариран в DTD подмножеството -->
+    <xs:attribute name="logo" type="xs:ENTITY" use="required"/>
+    <xs:attribute name="city" type="codeType" use="required"/>
+    <xs:attribute name="stadium" type="codeType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="standingType">
+    <xs:attribute name="team" type="codeType" use="required"/>
+    <xs:attribute name="championship" type="codeType" use="required"/>
+    <xs:attribute name="season" type="seasonType" use="required"/>
+    <xs:attribute name="position" type="xs:positiveInteger" use="required"/>
+    <xs:attribute name="played" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="points" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="status" type="standingStatusType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="coachingType">
+    <xs:attribute name="team" type="codeType" use="required"/>
+    <xs:attribute name="coach" type="codeType" use="required"/>
+    <xs:attribute name="season" type="seasonType" use="required"/>
+    <xs:attribute name="role" type="coachRoleType" use="optional" default="head"/>
+  </xs:complexType>
+
+  <!-- ===================== Коренов елемент ===================== -->
   <xs:element name="catalog">
-    <xs:complexType><xs:sequence>
-      <xs:element name="championships"><xs:complexType><xs:sequence>
-        <xs:element name="championship" maxOccurs="unbounded"><xs:complexType><xs:sequence>
-          <xs:element name="name" type="xs:string"/><xs:element name="level" type="xs:positiveInteger"/>
-        </xs:sequence><xs:attribute name="id" type="xs:ID" use="required"/></xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-      <xs:element name="stadiums"><xs:complexType><xs:sequence>
-        <xs:element name="stadium" maxOccurs="unbounded"><xs:complexType><xs:sequence>
-          <xs:element name="name" type="xs:string"/><xs:element name="capacity" type="xs:positiveInteger"/>
-        </xs:sequence><xs:attribute name="id" type="xs:ID" use="required"/></xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-      <xs:element name="coaches"><xs:complexType><xs:sequence>
-        <xs:element name="coach" maxOccurs="unbounded"><xs:complexType><xs:sequence>
-          <xs:element name="name" type="xs:string"/><xs:element name="nationality" type="xs:string"/>
-        </xs:sequence><xs:attribute name="id" type="xs:ID" use="required"/></xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-      <xs:element name="teams"><xs:complexType><xs:sequence>
-        <xs:element name="team" minOccurs="7" maxOccurs="12"><xs:complexType><xs:sequence>
-          <xs:element name="name" type="xs:string"/>
-          <xs:element name="founded"><xs:simpleType><xs:restriction base="xs:gYear"><xs:minInclusive value="1880"/></xs:restriction></xs:simpleType></xs:element>
-          <xs:element name="colors" type="xs:string"/>
-          <xs:element name="titles" type="xs:nonNegativeInteger"/>
-          <xs:element name="description" type="xs:string"/>
-        </xs:sequence>
-          <xs:attribute name="id" type="xs:ID" use="required"/>
-          <xs:attribute name="logo" type="xs:ENTITY" use="required"/>
-          <xs:attribute name="stadiumRef" type="xs:IDREF" use="required"/>
-        </xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-      <xs:element name="participations"><xs:complexType><xs:sequence>
-        <xs:element name="participation" maxOccurs="unbounded"><xs:complexType>
-          <xs:attribute name="championshipRef" type="xs:IDREF" use="required"/>
-          <xs:attribute name="teamRef" type="xs:IDREF" use="required"/>
-          <xs:attribute name="season" type="xs:string" use="required"/>
-          <xs:attribute name="position" type="xs:positiveInteger" use="required"/>
-          <xs:attribute name="points" type="xs:nonNegativeInteger" use="required"/>
-        </xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-      <xs:element name="coachings"><xs:complexType><xs:sequence>
-        <xs:element name="coaching" maxOccurs="unbounded"><xs:complexType>
-          <xs:attribute name="teamRef" type="xs:IDREF" use="required"/>
-          <xs:attribute name="coachRef" type="xs:IDREF" use="required"/>
-          <xs:attribute name="from" type="xs:gYear" use="required"/>
-        </xs:complexType></xs:element>
-      </xs:sequence></xs:complexType></xs:element>
-    </xs:sequence></xs:complexType>
-    <!-- Съставни ключове -->
-    <xs:key name="participationKey"><xs:selector xpath="participations/participation"/><xs:field xpath="@teamRef"/><xs:field xpath="@season"/></xs:key>
-    <xs:key name="coachingKey"><xs:selector xpath="coachings/coaching"/><xs:field xpath="@teamRef"/><xs:field xpath="@coachRef"/><xs:field xpath="@from"/></xs:key>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="info" type="infoType"/>
+        <xs:element name="cities">
+          <xs:complexType><xs:sequence>
+            <xs:element name="city" type="cityType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="championships">
+          <xs:complexType><xs:sequence>
+            <xs:element name="championship" type="championshipType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="seasons">
+          <xs:complexType><xs:sequence>
+            <xs:element name="season" type="seasonEntryType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="stadiums">
+          <xs:complexType><xs:sequence>
+            <xs:element name="stadium" type="stadiumType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="coaches">
+          <xs:complexType><xs:sequence>
+            <xs:element name="coach" type="coachType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="teams">
+          <xs:complexType><xs:sequence>
+            <!-- Заданието изисква описание на (поне) 7-8 отбора -->
+            <xs:element name="team" type="teamType" minOccurs="7" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="standings">
+          <xs:complexType><xs:sequence>
+            <xs:element name="standing" type="standingType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+        <xs:element name="coachings">
+          <xs:complexType><xs:sequence>
+            <xs:element name="coaching" type="coachingType" maxOccurs="unbounded"/>
+          </xs:sequence></xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="season" type="seasonType" use="required"/>
+    </xs:complexType>
+
+    <!-- ===================== Прости ключове ===================== -->
+    <xs:key name="cityKey">
+      <xs:selector xpath="cities/city"/><xs:field xpath="@code"/>
+    </xs:key>
+    <xs:key name="championshipKey">
+      <xs:selector xpath="championships/championship"/><xs:field xpath="@code"/>
+    </xs:key>
+    <xs:key name="stadiumKey">
+      <xs:selector xpath="stadiums/stadium"/><xs:field xpath="@code"/>
+    </xs:key>
+    <xs:key name="coachKey">
+      <xs:selector xpath="coaches/coach"/><xs:field xpath="@code"/>
+    </xs:key>
+    <xs:key name="teamKey">
+      <xs:selector xpath="teams/team"/><xs:field xpath="@code"/>
+    </xs:key>
+
+    <!-- ===================== Съставни ключове ===================== -->
+    <!-- Сезон на първенство = (първенство, година) -->
+    <xs:key name="seasonKey">
+      <xs:selector xpath="seasons/season"/>
+      <xs:field xpath="@championship"/><xs:field xpath="@year"/>
+    </xs:key>
+    <!-- Отбор участва в най-много едно първенство за сезон -->
+    <xs:key name="standingKey">
+      <xs:selector xpath="standings/standing"/>
+      <xs:field xpath="@team"/><xs:field xpath="@season"/>
+    </xs:key>
+    <!-- Две позиции в класирането на едно първенство за един сезон не може да съвпадат -->
+    <xs:unique name="standingPositionUnique">
+      <xs:selector xpath="standings/standing"/>
+      <xs:field xpath="@championship"/><xs:field xpath="@season"/><xs:field xpath="@position"/>
+    </xs:unique>
+    <!-- Един старши треньор на отбор за сезон -->
+    <xs:key name="coachingKey">
+      <xs:selector xpath="coachings/coaching"/>
+      <xs:field xpath="@team"/><xs:field xpath="@season"/>
+    </xs:key>
+
+    <!-- ===================== Референции ===================== -->
+    <xs:keyref name="stadiumCityRef" refer="cityKey">
+      <xs:selector xpath="stadiums/stadium"/><xs:field xpath="@city"/>
+    </xs:keyref>
+    <xs:keyref name="teamCityRef" refer="cityKey">
+      <xs:selector xpath="teams/team"/><xs:field xpath="@city"/>
+    </xs:keyref>
+    <xs:keyref name="teamStadiumRef" refer="stadiumKey">
+      <xs:selector xpath="teams/team"/><xs:field xpath="@stadium"/>
+    </xs:keyref>
+    <xs:keyref name="seasonChampionshipRef" refer="championshipKey">
+      <xs:selector xpath="seasons/season"/><xs:field xpath="@championship"/>
+    </xs:keyref>
+    <xs:keyref name="seasonChampionRef" refer="teamKey">
+      <xs:selector xpath="seasons/season"/><xs:field xpath="@champion"/>
+    </xs:keyref>
+    <xs:keyref name="standingTeamRef" refer="teamKey">
+      <xs:selector xpath="standings/standing"/><xs:field xpath="@team"/>
+    </xs:keyref>
+    <!-- Съставна референция: (championship, season) -> seasonKey -->
+    <xs:keyref name="standingSeasonRef" refer="seasonKey">
+      <xs:selector xpath="standings/standing"/>
+      <xs:field xpath="@championship"/><xs:field xpath="@season"/>
+    </xs:keyref>
+    <xs:keyref name="coachingTeamRef" refer="teamKey">
+      <xs:selector xpath="coachings/coaching"/><xs:field xpath="@team"/>
+    </xs:keyref>
+    <xs:keyref name="coachingCoachRef" refer="coachKey">
+      <xs:selector xpath="coachings/coaching"/><xs:field xpath="@coach"/>
+    </xs:keyref>
   </xs:element>
 </xs:schema>
